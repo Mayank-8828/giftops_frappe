@@ -1,0 +1,306 @@
+{
+    "actions": [],
+    "allow_rename": 0,
+    "autoname": "naming_series:",
+    "creation": "2026-05-12 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "naming_series", "inquiry_stage", "column_break_status",
+        "amended_from", "section_client",
+        "customer", "customer_name", "column_break_client",
+        "contact_person", "phone", "email",
+        "section_requirements",
+        "raw_client_needs", "column_break_req",
+        "occasion", "quantity", "budget", "delivery_deadline",
+        "section_options",
+        "options_html",
+        "section_selected_option",
+        "approved_option", "column_break_sel", "quoted_amount", "profit_margin_pct",
+        "section_payment",
+        "advance_payment_percentage", "advance_payment_received", "column_break_pay",
+        "advance_payment_date",
+        "section_conversion",
+        "converted_to_order", "conversion_date",
+        "section_notes",
+        "sales_person", "column_break_notes", "notes"
+    ],
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "Naming Series",
+            "options": "GI-.YYYY.-.#####",
+            "default": "GI-.YYYY.-.#####",
+            "reqd": 1,
+            "set_only_once": 1
+        },
+        {
+            "fieldname": "inquiry_stage",
+            "fieldtype": "Select",
+            "label": "Inquiry Stage",
+            "options": "New\nIn Discussion\nQuote Sent\nNegotiation\nWon\nLost",
+            "default": "New",
+            "reqd": 1,
+            "in_list_view": 1,
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "column_break_status",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "amended_from",
+            "fieldtype": "Link",
+            "label": "Amended From",
+            "options": "Gift Inquiry",
+            "read_only": 1,
+            "no_copy": 1
+        },
+
+        {
+            "fieldname": "section_client",
+            "fieldtype": "Section Break",
+            "label": "Client Information"
+        },
+        {
+            "fieldname": "customer",
+            "fieldtype": "Link",
+            "label": "Customer",
+            "options": "Customer",
+            "reqd": 1,
+            "in_list_view": 1,
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "customer_name",
+            "fieldtype": "Data",
+            "label": "Customer Name",
+            "fetch_from": "customer.customer_name",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_client",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "contact_person",
+            "fieldtype": "Data",
+            "label": "Contact Person"
+        },
+        {
+            "fieldname": "phone",
+            "fieldtype": "Data",
+            "label": "Phone",
+            "options": "Phone"
+        },
+        {
+            "fieldname": "email",
+            "fieldtype": "Data",
+            "label": "Email",
+            "options": "Email"
+        },
+
+        {
+            "fieldname": "section_requirements",
+            "fieldtype": "Section Break",
+            "label": "Requirements"
+        },
+        {
+            "fieldname": "raw_client_needs",
+            "fieldtype": "Text",
+            "label": "Client Requirements",
+            "reqd": 1,
+            "description": "Describe what the client is looking for in detail"
+        },
+        {
+            "fieldname": "column_break_req",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "occasion",
+            "fieldtype": "Select",
+            "label": "Occasion",
+            "options": "\nDiwali\nNew Year\nChristmas\nHoli\nEmployee Anniversary\nClient Appreciation\nWelcome Kit\nFarewell\nCustom",
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "quantity",
+            "fieldtype": "Int",
+            "label": "Quantity (Units)",
+            "description": "Total number of gift units needed"
+        },
+        {
+            "fieldname": "budget",
+            "fieldtype": "Currency",
+            "label": "Client Budget",
+            "description": "Client's stated budget for the entire order"
+        },
+        {
+            "fieldname": "delivery_deadline",
+            "fieldtype": "Date",
+            "label": "Delivery Deadline"
+        },
+
+        {
+            "fieldname": "section_options",
+            "fieldtype": "Section Break",
+            "label": "Gift Options",
+            "description": "Create Gift Options from the sidebar to build proposals for this inquiry"
+        },
+        {
+            "fieldname": "options_html",
+            "fieldtype": "HTML",
+            "label": "Options Overview",
+            "options": "<div id='gift-options-overview'>Options will appear here after creation.</div>"
+        },
+
+        {
+            "fieldname": "section_selected_option",
+            "fieldtype": "Section Break",
+            "label": "Approved Option & Quote",
+            "depends_on": "eval:doc.inquiry_stage == 'Won' || doc.inquiry_stage == 'Quote Sent' || doc.inquiry_stage == 'Negotiation'"
+        },
+        {
+            "fieldname": "approved_option",
+            "fieldtype": "Link",
+            "label": "Approved Gift Option",
+            "options": "Gift Option",
+            "description": "The option selected/approved by the client"
+        },
+        {
+            "fieldname": "column_break_sel",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "quoted_amount",
+            "fieldtype": "Currency",
+            "label": "Quoted Amount",
+            "description": "Final amount quoted to the client"
+        },
+        {
+            "fieldname": "profit_margin_pct",
+            "fieldtype": "Percent",
+            "label": "Profit Margin %",
+            "read_only": 1,
+            "description": "Auto-calculated from option cost vs quoted amount"
+        },
+
+        {
+            "fieldname": "section_payment",
+            "fieldtype": "Section Break",
+            "label": "Advance Payment",
+            "depends_on": "eval:doc.inquiry_stage == 'Won' || doc.inquiry_stage == 'Negotiation'"
+        },
+        {
+            "fieldname": "advance_payment_percentage",
+            "fieldtype": "Percent",
+            "label": "Advance Payment %",
+            "default": "50"
+        },
+        {
+            "fieldname": "advance_payment_received",
+            "fieldtype": "Currency",
+            "label": "Advance Received"
+        },
+        {
+            "fieldname": "column_break_pay",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "advance_payment_date",
+            "fieldtype": "Date",
+            "label": "Advance Payment Date"
+        },
+
+        {
+            "fieldname": "section_conversion",
+            "fieldtype": "Section Break",
+            "label": "Order Conversion",
+            "depends_on": "eval:doc.converted_to_order"
+        },
+        {
+            "fieldname": "converted_to_order",
+            "fieldtype": "Link",
+            "label": "Converted to Gift Order",
+            "options": "Gift Order",
+            "read_only": 1
+        },
+        {
+            "fieldname": "conversion_date",
+            "fieldtype": "Date",
+            "label": "Conversion Date",
+            "read_only": 1
+        },
+
+        {
+            "fieldname": "section_notes",
+            "fieldtype": "Section Break",
+            "label": "Additional Information"
+        },
+        {
+            "fieldname": "sales_person",
+            "fieldtype": "Link",
+            "label": "Sales Person",
+            "options": "User"
+        },
+        {
+            "fieldname": "column_break_notes",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "notes",
+            "fieldtype": "Small Text",
+            "label": "Internal Notes"
+        }
+    ],
+    "links": [
+        {
+            "group": "Related",
+            "link_doctype": "Gift Option",
+            "link_fieldname": "gift_inquiry"
+        },
+        {
+            "group": "Related",
+            "link_doctype": "Gift Order",
+            "link_fieldname": "gift_inquiry"
+        }
+    ],
+    "modified": "2026-05-12 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "GiftOps",
+    "name": "Gift Inquiry",
+    "naming_rule": "By \"Naming Series\" field",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1, "delete": 1, "email": 1, "export": 1,
+            "print": 1, "read": 1, "report": 1, "share": 1, "write": 1,
+            "role": "System Manager"
+        },
+        {
+            "create": 1, "email": 1, "export": 1,
+            "print": 1, "read": 1, "report": 1, "share": 1, "write": 1,
+            "role": "Sales Executive"
+        },
+        {
+            "read": 1, "report": 1,
+            "role": "Gifting Artist"
+        },
+        {
+            "read": 1, "report": 1,
+            "role": "Procurement Manager"
+        },
+        {
+            "read": 1, "report": 1,
+            "role": "Finance Manager"
+        }
+    ],
+    "show_name_in_global_search": 1,
+    "sort_field": "creation",
+    "sort_order": "DESC",
+    "states": [],
+    "title_field": "customer_name",
+    "track_changes": 1,
+    "track_seen": 1
+}

@@ -1,0 +1,148 @@
+{
+    "actions": [],
+    "allow_rename": 0,
+    "autoname": "naming_series:",
+    "creation": "2026-05-12 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "naming_series", "gift_inquiry", "column_break_top",
+        "option_name", "description",
+        "section_items",
+        "items",
+        "section_costing",
+        "total_estimated_cost", "column_break_cost",
+        "quoted_price", "profit_margin", "profit_amount",
+        "section_approval",
+        "is_approved"
+    ],
+    "fields": [
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "Naming Series",
+            "options": "GOPT-.YYYY.-.#####",
+            "default": "GOPT-.YYYY.-.#####",
+            "reqd": 1,
+            "set_only_once": 1
+        },
+        {
+            "fieldname": "gift_inquiry",
+            "fieldtype": "Link",
+            "label": "Gift Inquiry",
+            "options": "Gift Inquiry",
+            "reqd": 1,
+            "in_list_view": 1,
+            "in_standard_filter": 1
+        },
+        {
+            "fieldname": "column_break_top",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "option_name",
+            "fieldtype": "Data",
+            "label": "Option Name",
+            "reqd": 1,
+            "in_list_view": 1,
+            "description": "e.g. 'Eco-Standard', 'Premium Hamper', 'Budget Pack'"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "Description"
+        },
+
+        {
+            "fieldname": "section_items",
+            "fieldtype": "Section Break",
+            "label": "Gift Items"
+        },
+        {
+            "fieldname": "items",
+            "fieldtype": "Table",
+            "label": "Items",
+            "options": "Gift Option Item",
+            "reqd": 1
+        },
+
+        {
+            "fieldname": "section_costing",
+            "fieldtype": "Section Break",
+            "label": "Costing & Pricing"
+        },
+        {
+            "fieldname": "total_estimated_cost",
+            "fieldtype": "Currency",
+            "label": "Total Estimated Cost (Buying)",
+            "read_only": 1,
+            "description": "Sum of all item costs — auto-calculated"
+        },
+        {
+            "fieldname": "column_break_cost",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "quoted_price",
+            "fieldtype": "Currency",
+            "label": "Quoted Price (Selling)",
+            "description": "Price quoted to the client for this option"
+        },
+        {
+            "fieldname": "profit_margin",
+            "fieldtype": "Percent",
+            "label": "Profit Margin %",
+            "read_only": 1
+        },
+        {
+            "fieldname": "profit_amount",
+            "fieldtype": "Currency",
+            "label": "Profit Amount",
+            "read_only": 1
+        },
+
+        {
+            "fieldname": "section_approval",
+            "fieldtype": "Section Break",
+            "label": "Client Approval"
+        },
+        {
+            "fieldname": "is_approved",
+            "fieldtype": "Check",
+            "label": "Approved by Client",
+            "default": "0",
+            "in_list_view": 1
+        }
+    ],
+    "links": [],
+    "modified": "2026-05-12 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "GiftOps",
+    "name": "Gift Option",
+    "naming_rule": "By \"Naming Series\" field",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1, "delete": 1, "email": 1, "export": 1,
+            "print": 1, "read": 1, "report": 1, "share": 1, "write": 1,
+            "role": "System Manager"
+        },
+        {
+            "create": 1, "read": 1, "write": 1, "report": 1, "print": 1,
+            "role": "Sales Executive"
+        },
+        {
+            "create": 1, "read": 1, "write": 1, "report": 1,
+            "role": "Gifting Artist"
+        },
+        {
+            "read": 1, "report": 1,
+            "role": "Procurement Manager"
+        }
+    ],
+    "show_name_in_global_search": 1,
+    "sort_field": "creation",
+    "sort_order": "DESC",
+    "title_field": "option_name",
+    "track_changes": 1
+}

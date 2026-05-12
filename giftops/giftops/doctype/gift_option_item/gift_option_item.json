@@ -1,0 +1,97 @@
+{
+    "actions": [],
+    "creation": "2026-05-12 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "istable": 1,
+    "field_order": [
+        "item_code", "item_name", "description",
+        "quantity", "uom",
+        "supplier", "supplier_name",
+        "estimated_cost_per_unit", "estimated_total_cost",
+        "estimated_timeline"
+    ],
+    "fields": [
+        {
+            "fieldname": "item_code",
+            "fieldtype": "Link",
+            "label": "Item Code",
+            "options": "Item",
+            "in_list_view": 1,
+            "description": "Link to ERPNext Item Master"
+        },
+        {
+            "fieldname": "item_name",
+            "fieldtype": "Data",
+            "label": "Item Name",
+            "reqd": 1,
+            "in_list_view": 1,
+            "fetch_from": "item_code.item_name"
+        },
+        {
+            "fieldname": "description",
+            "fieldtype": "Small Text",
+            "label": "Description"
+        },
+        {
+            "fieldname": "quantity",
+            "fieldtype": "Int",
+            "label": "Quantity",
+            "reqd": 1,
+            "in_list_view": 1,
+            "default": "1"
+        },
+        {
+            "fieldname": "uom",
+            "fieldtype": "Link",
+            "label": "UOM",
+            "options": "UOM",
+            "default": "Nos",
+            "fetch_from": "item_code.stock_uom"
+        },
+        {
+            "fieldname": "supplier",
+            "fieldtype": "Link",
+            "label": "Supplier",
+            "options": "Supplier",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "supplier_name",
+            "fieldtype": "Data",
+            "label": "Supplier Name",
+            "fetch_from": "supplier.supplier_name",
+            "read_only": 1
+        },
+        {
+            "fieldname": "estimated_cost_per_unit",
+            "fieldtype": "Currency",
+            "label": "Est. Cost / Unit",
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "estimated_total_cost",
+            "fieldtype": "Currency",
+            "label": "Est. Total Cost",
+            "read_only": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "estimated_timeline",
+            "fieldtype": "Data",
+            "label": "Est. Timeline",
+            "description": "e.g. '10 Days', '2 Weeks'"
+        }
+    ],
+    "links": [],
+    "modified": "2026-05-12 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "GiftOps",
+    "name": "Gift Option Item",
+    "owner": "Administrator",
+    "permissions": [],
+    "sort_field": "creation",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1
+}

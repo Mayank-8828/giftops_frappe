@@ -1,0 +1,13 @@
+include MANIFEST.in
+include requirements.txt
+include *.md
+include *.py
+include *.txt
+include license.txt
+recursive-include giftops *.py
+recursive-include giftops *.json
+recursive-include giftops *.html
+recursive-include giftops *.css
+recursive-include giftops *.js
+recursive-include giftops *.md
+recursive-include giftops *.png *.jpg *.svg

@@ -1,0 +1,223 @@
+{
+    "charts": [],
+    "content": "[{\"id\":\"giftops_hero\",\"type\":\"header\",\"data\":{\"text\":\"<span class='orange'>GiftOps</span> Operations\",\"level\":4,\"col\":12}},{\"id\":\"shortcuts_section\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"New Inquiry\",\"col\":4}},{\"id\":\"shortcuts_section_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Inquiry List\",\"col\":4}},{\"id\":\"shortcuts_section_3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Gift Orders\",\"col\":4}},{\"id\":\"shortcuts_section_4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Customers\",\"col\":4}},{\"id\":\"shortcuts_section_5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Suppliers\",\"col\":4}},{\"id\":\"shortcuts_section_6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Items\",\"col\":4}}]",
+    "creation": "2026-05-12 00:00:00.000000",
+    "custom_blocks": [],
+    "doctype": "Workspace",
+    "for_user": "",
+    "hide_custom": 0,
+    "icon": "gift",
+    "idx": 0,
+    "is_default": 0,
+    "is_hidden": 0,
+    "label": "GiftOps",
+    "links": [
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Sales & Planning",
+            "link_count": 0,
+            "onboard": 0,
+            "type": "Card Break"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Gift Inquiry",
+            "link_count": 0,
+            "link_to": "Gift Inquiry",
+            "link_type": "DocType",
+            "onboard": 1,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Gift Option",
+            "link_count": 0,
+            "link_to": "Gift Option",
+            "link_type": "DocType",
+            "onboard": 1,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Customer",
+            "link_count": 0,
+            "link_to": "Customer",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Operations",
+            "link_count": 0,
+            "onboard": 0,
+            "type": "Card Break"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Sales Order (Gift Orders)",
+            "link_count": 0,
+            "link_to": "Sales Order",
+            "link_type": "DocType",
+            "onboard": 1,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Purchase Order",
+            "link_count": 0,
+            "link_to": "Purchase Order",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Purchase Receipt (Receiving)",
+            "link_count": 0,
+            "link_to": "Purchase Receipt",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Quality Inspection (QC)",
+            "link_count": 0,
+            "link_to": "Quality Inspection",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Delivery Note",
+            "link_count": 0,
+            "link_to": "Delivery Note",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Finance",
+            "link_count": 0,
+            "onboard": 0,
+            "type": "Card Break"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Payment Entry",
+            "link_count": 0,
+            "link_to": "Payment Entry",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Masters",
+            "link_count": 0,
+            "onboard": 0,
+            "type": "Card Break"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Item (Products)",
+            "link_count": 0,
+            "link_to": "Item",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "Supplier",
+            "link_count": 0,
+            "link_to": "Supplier",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        },
+        {
+            "hidden": 0,
+            "is_query_report": 0,
+            "label": "BOM (Packing Spec)",
+            "link_count": 0,
+            "link_to": "BOM",
+            "link_type": "DocType",
+            "onboard": 0,
+            "type": "Link"
+        }
+    ],
+    "modified": "2026-05-12 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "GiftOps",
+    "name": "GiftOps",
+    "owner": "Administrator",
+    "parent_page": "",
+    "public": 1,
+    "restrict_to_domain": "",
+    "roles": [],
+    "sequence_id": 10,
+    "shortcuts": [
+        {
+            "color": "Orange",
+            "doc_view": "List",
+            "label": "New Inquiry",
+            "link_to": "Gift Inquiry",
+            "type": "DocType"
+        },
+        {
+            "color": "Blue",
+            "doc_view": "List",
+            "label": "Inquiry List",
+            "link_to": "Gift Inquiry",
+            "type": "DocType"
+        },
+        {
+            "color": "Green",
+            "doc_view": "List",
+            "label": "Gift Orders",
+            "link_to": "Sales Order",
+            "type": "DocType"
+        },
+        {
+            "color": "Grey",
+            "doc_view": "List",
+            "label": "Customers",
+            "link_to": "Customer",
+            "type": "DocType"
+        },
+        {
+            "color": "Grey",
+            "doc_view": "List",
+            "label": "Suppliers",
+            "link_to": "Supplier",
+            "type": "DocType"
+        },
+        {
+            "color": "Grey",
+            "doc_view": "List",
+            "label": "Items",
+            "link_to": "Item",
+            "type": "DocType"
+        }
+    ],
+    "title": "GiftOps"
+}
